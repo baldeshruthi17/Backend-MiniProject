@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snappo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fafafa;
+            color: #262626;
+        }
+
+        .navbar {
+            height: 60px;
+            background: white;
+            border-bottom: 1px solid #dbdbdb;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            position: sticky;
+            top: 0;
+        }
+
+        .logo {
+            font-family: cursive;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #262626;
+        }
+
+        .container {
+            width: 600px;
+            margin: 30px auto;
+        }
+
+        .create-post {
+            background: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .create-post h3 {
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            border: 1px solid #dbdbdb;
+            border-radius: 5px;
+            padding: 12px;
+            resize: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .post-btn {
+            margin-top: 12px;
+            background: #0095f6;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .post-card {
+            background: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            gap: 12px;
+            font-weight: bold;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .post-content {
+            padding: 20px 15px;
+            min-height: 100px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .post-actions {
+            padding: 12px 15px;
+            border-top: 1px solid #efefef;
+            display: flex;
+            gap: 20px;
+        }
+
+        .post-actions a {
+            text-decoration: none;
+            color: #262626;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .post-actions a:hover {
+            color: #0095f6;
+        }
+
+        .posts-title {
+            margin-bottom: 18px;
+            font-size: 20px;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                width: 95%;
+            }
+
+            .navbar {
+                padding: 0 15px;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2 class="logo">Snappo</h2>
+        <a href="/profile">Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="container">
+
+        <div class="create-post">
+            <h3>Hello <%= user.name %> 👋</h3>
+            <br>
+            <h3>Create a post</h3>
+
+            <form action="/post" method="post">
+                <textarea name="content"
+                    placeholder="What's on your mind?"></textarea>
+
+                <input type="submit" value="Share Post" class="post-btn">
+            </form>
+        </div>
+
+        <h3 class="posts-title">Your Posts</h3>
+
+        <% user.posts.forEach(function(post) { %>
+
+            <div class="post-card">
+
+                <div class="post-header">
+                    <div class="avatar">
+                        <%= user.name.charAt(0).toUpperCase() %>
+                    </div>
+
+                    <span><%= user.username %></span>
+                </div>
+
+                <div class="post-content">
+                    <%= post.content %>
+                </div>
+
+                <div class="post-actions">
+                    <a href="">♡ Like</a>
+                    <a href="">Comment</a>
+                    <a href="">Share</a>
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</body>
+</html>
